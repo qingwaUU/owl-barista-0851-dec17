@@ -1,25 +1,14 @@
-# Half Past Dawn, Heart Sideways
+# One Pour Past Bedtime
 
 [![make.fun · u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db](https://make.fun/badge/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db.svg)](https://make.fun/bounty/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db) [![rank](https://make.fun/badge/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db/qingwaUU/owl-barista-0851-dec17/rank.svg)](https://make.fun/bounty/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db) [![reward](https://make.fun/badge/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db/qingwaUU/owl-barista-0851-dec17/reward.svg)](https://make.fun/bounty/u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-brewed-to-perfection-a-sleepy-owl-ce6116db)
 
-A tiny owl barista, up far past his bedtime, pours his very first latte art
-in a warm morning cafe. One eye is half-shut under a heavy lid, his beak is
-caught mid-yawn, his ear tufts stick up every which way — and the heart
-blooming on the milk is hilariously, proudly crooked, tilted and skewed
-with one stray blob escaping toward the rim.
-
-## Scene
-
-- The owl fills the left of the frame: ruffled tufts, drooping eyelid,
-  yawning beak, sage-green apron with a pocket and a spoon poking out,
-  a towel limp in one wing.
-- The other wing tips a steel pitcher; a wobbly stream of steamed milk
-  falls into an oversized red mug in the right foreground.
-- On the tilted latte surface, a big cream heart leans at a jaunty angle —
-  the comedic payoff, readable at a glance.
-- Behind them: an arched morning window, a hanging lamp, a menu board of
-  blurred shapes (no lettering anywhere), and steam curls rising off
-  the mug.
+A tiny sleepy owl barista, up one pour past its bedtime, tips a steel
+milk pitcher over an oversized red mug in a deep-indigo pre-dawn cafe.
+One eye is shut, the other is half-open under a heavy lid, a striped
+nightcap flops over one ear tuft, and the latte heart lands hilariously
+crooked — rotated, one lobe swollen, a stray blob of cream escaping
+toward the rim. Behind the owl: an arched window with a crescent moon,
+warm string lights, and steam curling off the mug.
 
 ## Run
 
@@ -27,11 +16,19 @@ with one stray blob escaping toward the rim.
 python3 main.py
 ```
 
-Writes `output/entry.png` (1024x1024, under 1 MiB). Pure Python standard
-library — no Pillow. A small hand-rolled rasterizer (ellipses, polygons,
-capsules, gradients, an implicit-equation heart) renders at 2x and
-box-downsamples for anti-aliasing; the PNG is encoded deterministically
-with `zlib`/`struct`, so repeated runs produce identical bytes.
+The program writes `entry.png` (1024x1024) into `$MAKEFUN_OUTPUT_DIR`
+when that variable is set, otherwise into `/output` when it exists and
+is writable, and falls back to a local `output/entry.png` for preview.
+
+## How it works
+
+Pure Python standard library only (`math`, `os`, `struct`, `zlib`) — no
+Pillow, no assets, no randomness. The scene is drawn with a small
+hand-rolled rasterizer (ellipses, polygons, capsules, arcs, gradients,
+alpha blending) at 2048x2048, box-downsampled to 1024x1024 for
+anti-aliasing, and encoded as a PNG with a hand-written encoder. The
+output is deterministic: every run produces identical bytes, and a
+single render takes a few seconds.
 
 ## License
 
